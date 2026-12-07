@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import "@/index.css";
+import { registerServiceWorker } from "@/lib/pwa";
 
 const LINKS = [
   { href: "/notes", label: "Notes" },
@@ -26,6 +27,13 @@ const samePath = (a: string, b: string) =>
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+
+  // AC-020: precaches the app shell on first load, so the Notes and Note
+  // screens still open and work with no network connection afterwards.
+  useEffect(() => {
+    registerServiceWorker();
+  }, []);
+
   return (
     <html lang="en">
       <body>

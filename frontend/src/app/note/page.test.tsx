@@ -89,6 +89,24 @@ describe("Note", () => {
     expect(stored).toHaveLength(1);
   });
 
+  it("[AC-009] shows the note's first line of text as its title", () => {
+    const note = saveNote("Buy milk\nand eggs\nand bread");
+    selectNote(note!.id);
+
+    render(<Page />);
+
+    expect(screen.getByTestId("note-title")).toHaveTextContent("Buy milk");
+  });
+
+  it("[AC-010] shows the Untitled placeholder when the first line is blank", () => {
+    const note = saveNote("   \nsecond line of text");
+    selectNote(note!.id);
+
+    render(<Page />);
+
+    expect(screen.getByTestId("note-title")).toHaveTextContent("Untitled");
+  });
+
   it("[AC-005] shows the updated text after the edit is saved and viewed again", async () => {
     const user = userEvent.setup();
     const note = saveNote("Buy milk");
@@ -166,6 +184,19 @@ describe("Note", () => {
     expect(screen.queryByLabelText(/pin|passcode|password/i)).toBeNull();
     expect(document.querySelector('input[type="password"]')).toBeNull();
     expect(screen.queryByText(/enter.*pin|enter.*passcode|enter.*password/i)).toBeNull();
+  });
+
+  it("[AC-021] lays out the edit and delete actions so they wrap instead of overflowing a narrow screen", () => {
+    const note = saveNote("Buy milk");
+    selectNote(note!.id);
+    render(<Page />);
+
+    const editButton = screen.getByTestId("edit-note-btn");
+    const deleteButton = screen.getByTestId("delete-note-btn");
+    const actions = editButton.parentElement;
+
+    expect(actions).toBe(deleteButton.parentElement);
+    expect(actions?.className).toContain("flex-wrap");
   });
 
   it("[AC-018] saves and reads the note only through this browser's storage, with no network request", async () => {

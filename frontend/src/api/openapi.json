@@ -73,6 +73,28 @@
         ]
       }
     },
+    "/healthz": {
+      "get": {
+        "tags": [
+          "API"
+        ],
+        "summary": "Get Healthz",
+        "description": "Liveness/health check for the static asset server. Returns a simple status payload.",
+        "operationId": "get_healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthzResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -134,6 +156,18 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "HealthzResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "ok"
+          }
+        },
+        "type": "object",
+        "title": "HealthzResponse",
+        "description": "What GET /healthz returns: a simple status payload for the static asset server."
       },
       "LoginRequest": {
         "properties": {

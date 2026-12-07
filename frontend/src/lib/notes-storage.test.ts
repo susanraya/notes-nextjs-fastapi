@@ -6,6 +6,7 @@ import {
   loadSelectedNoteId,
   persistNotes,
   persistSelectedNoteId,
+  titleOf,
   type Note,
 } from "./notes-storage";
 
@@ -79,5 +80,25 @@ describe("notes-storage", () => {
   it("[AC-019] ignores unreadable storage content instead of throwing", () => {
     window.localStorage.setItem("notes", "not-json");
     expect(loadNotes()).toEqual([]);
+  });
+
+  it("[AC-009] derives the title from the note's first line of text", () => {
+    expect(titleOf("Buy milk\nand eggs")).toBe("Buy milk");
+  });
+
+  it("[AC-009] trims surrounding whitespace from the first line", () => {
+    expect(titleOf("   Buy milk   \nand eggs")).toBe("Buy milk");
+  });
+
+  it("[AC-010] shows the Untitled placeholder when the first line is empty", () => {
+    expect(titleOf("\nsecond line")).toBe("Untitled");
+  });
+
+  it("[AC-010] shows the Untitled placeholder when the first line is only whitespace", () => {
+    expect(titleOf("   \nsecond line")).toBe("Untitled");
+  });
+
+  it("[AC-010] shows the Untitled placeholder for an empty note", () => {
+    expect(titleOf("")).toBe("Untitled");
   });
 });

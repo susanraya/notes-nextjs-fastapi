@@ -21,6 +21,12 @@ class StubResponse(ApiModel):
     detail: str = "Scaffolded from the approved API spec; no behaviour yet."
 
 
+class HealthzResponse(ApiModel):
+    """What GET /healthz returns: a simple status payload for the static asset server."""
+
+    status: str = "ok"
+
+
 class UserCreate(ApiModel):
     email: str
     role: str

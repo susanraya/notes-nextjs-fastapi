@@ -12,10 +12,16 @@ import {
   loadSelectedNoteId,
   persistNotes,
   persistSelectedNoteId,
+  titleOf,
+  UNTITLED_TITLE,
   type Note,
 } from "./notes-storage";
 
 export type { Note };
+
+// AC-009/AC-010: re-exported so screens derive a note's title from its first
+// line of text (or the "Untitled" placeholder) without duplicating the rule.
+export { titleOf, UNTITLED_TITLE };
 
 function newId(): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
@@ -29,6 +35,17 @@ function newId(): string {
  */
 export function listNotes(): Note[] {
   return [...loadNotes()].sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
+}
+
+/**
+ * Narrows `notes` to those whose text contains `keyword` (AC-013), matching
+ * case-insensitively. An empty or whitespace-only `keyword` returns the full
+ * list unchanged (AC-014).
+ */
+export function filterNotes(notes: Note[], keyword: string): Note[] {
+  const needle = keyword.trim().toLowerCase();
+  if (!needle) return notes;
+  return notes.filter((note) => note.text.toLowerCase().includes(needle));
 }
 
 /**

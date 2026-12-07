@@ -6,18 +6,15 @@ import React from "react";
 
 import * as UI from "@/lib/ui";
 import { useNavigate } from "@/lib/navigate";
-import { deleteNote, listNotes, selectNote } from "@/lib/notes";
+import { deleteNote, filterNotes, listNotes, selectNote, titleOf } from "@/lib/notes";
 import type { Note } from "@/lib/notes-storage";
 
-const { Button, Empty } = UI;
-
-function titleOf(text: string): string {
-  return text.split("\n")[0].trim() || "Untitled note";
-}
+const { Button, Empty, Input } = UI;
 
 export default function Screen() {
   const navigate = useNavigate();
   const [notes, setNotes] = React.useState<Note[]>([]);
+  const [search, setSearch] = React.useState("");
 
   // Notes are stored in this browser only (see frontend/src/lib/notes.ts);
   // read them fresh whenever this screen mounts so a note saved on the Note
@@ -26,25 +23,52 @@ export default function Screen() {
     setNotes(listNotes());
   }, []);
 
+  // AC-013/AC-014/NFR-006: the list narrows in real time as the keyword
+  // changes, and clearing the field shows the full flat list again.
+  const shown = filterNotes(notes, search);
+
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8">
-      <div className="flex items-center justify-between">
+    // AC-021/NFR-005: the column is capped on a wide (desktop) screen and
+    // fills the viewport with narrower side padding on a small (mobile) one,
+    // so the list stays readable and usable at either width.
+    <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-2xl font-semibold tracking-tight">Notes</h1>
-        <Button type="button" data-testid="new-note-btn" onClick={() => navigate("note")}>
+        <Button
+          type="button"
+          className="w-full sm:w-auto"
+          data-testid="new-note-btn"
+          onClick={() => navigate("note")}
+        >
           New note
         </Button>
+      </div>
+
+      <div className="mt-4">
+        <Input
+          type="search"
+          aria-label="Search notes"
+          placeholder="Search notes"
+          data-testid="search-input"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
       </div>
 
       <div className="mt-6" data-testid="notes-list">
         {notes.length === 0 ? (
           <Empty title="No notes yet" description="Create your first note to see it here." />
+        ) : shown.length === 0 ? (
+          <div data-testid="no-results">
+            <Empty title="No matching notes" description="Try a different keyword." />
+          </div>
         ) : (
           <ul className="divide-y divide-slate-200">
-            {notes.map((note) => (
+            {shown.map((note) => (
               <li
                 key={note.id}
                 data-testid="note-item"
-                className="flex items-center justify-between gap-4 py-3"
+                className="flex items-center justify-between gap-2 py-3 sm:gap-4"
               >
                 <button
                   type="button"
