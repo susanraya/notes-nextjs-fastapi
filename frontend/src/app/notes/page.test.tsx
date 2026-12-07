@@ -63,4 +63,24 @@ describe("Notes", () => {
     render(<Page />);
     expect(screen.queryAllByTestId("note-item")).toHaveLength(0);
   });
+
+  it("[AC-017] never shows a PIN, passcode or password field on the notes list", () => {
+    saveNote("Buy milk");
+    render(<Page />);
+    expect(screen.queryByLabelText(/pin|passcode|password/i)).toBeNull();
+    expect(document.querySelector('input[type="password"]')).toBeNull();
+    expect(screen.queryByText(/enter.*pin|enter.*passcode|enter.*password/i)).toBeNull();
+  });
+
+  it("[AC-018] keeps the saved note only in this browser's storage, with no network request", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    saveNote("Buy milk");
+    render(<Page />);
+
+    expect(screen.getByText("Buy milk")).toBeInTheDocument();
+    expect(fetchSpy).not.toHaveBeenCalled();
+    const stored = JSON.parse(window.localStorage.getItem("notes") ?? "[]");
+    expect(stored[0].text).toBe("Buy milk");
+    fetchSpy.mockRestore();
+  });
 });

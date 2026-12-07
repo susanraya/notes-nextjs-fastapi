@@ -157,4 +157,28 @@ describe("Note", () => {
     expect(screen.queryByTestId("note-content")).toBeNull();
     expect(getNote(note!.id)).toBeUndefined();
   });
+
+  it("[AC-017] never shows a PIN, passcode or password field when creating or viewing a note", () => {
+    const note = saveNote("Buy milk");
+    selectNote(note!.id);
+    render(<Page />);
+
+    expect(screen.queryByLabelText(/pin|passcode|password/i)).toBeNull();
+    expect(document.querySelector('input[type="password"]')).toBeNull();
+    expect(screen.queryByText(/enter.*pin|enter.*passcode|enter.*password/i)).toBeNull();
+  });
+
+  it("[AC-018] saves and reads the note only through this browser's storage, with no network request", async () => {
+    const user = userEvent.setup();
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    render(<Page />);
+
+    await user.type(screen.getByTestId("note-text"), "Buy milk");
+    await user.click(screen.getByTestId("back-to-notes-btn"));
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    const stored = JSON.parse(window.localStorage.getItem("notes") ?? "[]");
+    expect(stored[0].text).toBe("Buy milk");
+    fetchSpy.mockRestore();
+  });
 });
