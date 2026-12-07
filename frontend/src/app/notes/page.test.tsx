@@ -2,7 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { saveNote } from "@/lib/notes";
+import { saveNote, updateNote } from "@/lib/notes";
+import { persistNotes, type Note } from "@/lib/notes-storage";
 
 import Page from "./page";
 
@@ -83,6 +84,57 @@ describe("Notes", () => {
     saveNote("   \nsecond line of text");
     render(<Page />);
     expect(screen.getByText("Untitled")).toBeInTheDocument();
+  });
+
+  it("[AC-011] lists several notes edited at different times with the most recently edited at the top", () => {
+    const older: Note = {
+      id: crypto.randomUUID(),
+      text: "Older note",
+      createdAt: "2026-01-01T00:00:00.000Z",
+      updatedAt: "2026-01-01T00:00:00.000Z",
+    };
+    const newer: Note = {
+      id: crypto.randomUUID(),
+      text: "Newer note",
+      createdAt: "2026-01-02T00:00:00.000Z",
+      updatedAt: "2026-01-02T00:00:00.000Z",
+    };
+    // Persist the older note last, so the order only comes from sorting by
+    // most recently edited and not from insertion order.
+    persistNotes([older, newer]);
+
+    render(<Page />);
+
+    const items = screen.getAllByTestId("note-item");
+    expect(items).toHaveLength(2);
+    expect(items[0]).toHaveTextContent("Newer note");
+    expect(items[1]).toHaveTextContent("Older note");
+  });
+
+  it("[AC-012] moves a note to the top of the list once its edit is saved", () => {
+    const toBeEdited: Note = {
+      id: crypto.randomUUID(),
+      text: "Was lower in the list",
+      createdAt: "2026-01-01T00:00:00.000Z",
+      updatedAt: "2026-01-01T00:00:00.000Z",
+    };
+    const stillNewer: Note = {
+      id: crypto.randomUUID(),
+      text: "Already recent",
+      createdAt: "2026-01-02T00:00:00.000Z",
+      updatedAt: "2026-01-02T00:00:00.000Z",
+    };
+    persistNotes([toBeEdited, stillNewer]);
+
+    // Simulate the edit being saved on the Note screen (AC-006/AC-012: this
+    // bumps the note's recency).
+    updateNote(toBeEdited.id, "Was lower in the list, now edited");
+
+    render(<Page />);
+
+    const items = screen.getAllByTestId("note-item");
+    expect(items[0]).toHaveTextContent("Was lower in the list, now edited");
+    expect(items[1]).toHaveTextContent("Already recent");
   });
 
   it("[AC-018] keeps the saved note only in this browser's storage, with no network request", async () => {
