@@ -85,6 +85,21 @@ export function updateNote(id: string, text: string): Note | null {
   return updated;
 }
 
+/**
+ * Deletes a saved note so it is no longer shown in the list and is no longer
+ * retrievable within the app (AC-007), and stays removed across app reopen
+ * since it is removed from the underlying storage (AC-008). Also clears the
+ * remembered selection when the deleted note was the selected one, so the
+ * Note screen does not try to show a note that no longer exists.
+ */
+export function deleteNote(id: string): void {
+  const notes = readAll().filter((note) => note.id !== id);
+  writeAll(notes);
+  if (hasStorage() && window.localStorage.getItem(SELECTED_KEY) === id) {
+    window.localStorage.removeItem(SELECTED_KEY);
+  }
+}
+
 const SELECTED_KEY = "selected-note-id";
 
 /**

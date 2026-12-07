@@ -38,4 +38,29 @@ describe("Notes", () => {
     await user.click(screen.getByTestId("new-note-btn"));
     expect(push).toHaveBeenCalledWith("/note");
   });
+
+  it("[AC-007] removes a deleted note from the list and from storage", async () => {
+    const user = userEvent.setup();
+    saveNote("Buy milk");
+    render(<Page />);
+
+    await user.click(screen.getByTestId("delete-note-btn"));
+
+    expect(screen.queryAllByTestId("note-item")).toHaveLength(0);
+    expect(screen.getByText("No notes yet")).toBeInTheDocument();
+    const stored = JSON.parse(window.localStorage.getItem("notes") ?? "[]");
+    expect(stored).toHaveLength(0);
+  });
+
+  it("[AC-008] does not show the deleted note after the list is reloaded", async () => {
+    const user = userEvent.setup();
+    saveNote("Buy milk");
+    const { unmount } = render(<Page />);
+
+    await user.click(screen.getByTestId("delete-note-btn"));
+    unmount();
+
+    render(<Page />);
+    expect(screen.queryAllByTestId("note-item")).toHaveLength(0);
+  });
 });

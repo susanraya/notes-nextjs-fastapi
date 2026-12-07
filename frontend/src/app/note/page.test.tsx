@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { listNotes, saveNote, selectNote } from "@/lib/notes";
+import { getNote, listNotes, saveNote, selectNote } from "@/lib/notes";
 
 import Page from "./page";
 
@@ -126,5 +126,35 @@ describe("Note", () => {
     expect(ordered[0].id).toBe(older!.id);
     expect(ordered[0].text).toBe("Older note, edited");
     expect(ordered[1].id).toBe(newer!.id);
+  });
+
+  it("[AC-007] removes the note from the list and makes it no longer retrievable", async () => {
+    const user = userEvent.setup();
+    const note = saveNote("Buy milk");
+    selectNote(note!.id);
+
+    render(<Page />);
+    await user.click(screen.getByTestId("delete-note-btn"));
+
+    expect(push).toHaveBeenCalledWith("/notes");
+    expect(getNote(note!.id)).toBeUndefined();
+    const stored = JSON.parse(window.localStorage.getItem("notes") ?? "[]");
+    expect(stored).toHaveLength(0);
+  });
+
+  it("[AC-008] keeps the deleted note gone after the selection is reopened", async () => {
+    const user = userEvent.setup();
+    const note = saveNote("Buy milk");
+    selectNote(note!.id);
+
+    const { unmount } = render(<Page />);
+    await user.click(screen.getByTestId("delete-note-btn"));
+    unmount();
+
+    selectNote(note!.id);
+    render(<Page />);
+
+    expect(screen.queryByTestId("note-content")).toBeNull();
+    expect(getNote(note!.id)).toBeUndefined();
   });
 });

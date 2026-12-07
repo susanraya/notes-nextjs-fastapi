@@ -6,7 +6,7 @@ import React from "react";
 
 import * as UI from "@/lib/ui";
 import { useNavigate } from "@/lib/navigate";
-import { listNotes, selectNote, type Note } from "@/lib/notes";
+import { deleteNote, listNotes, selectNote, type Note } from "@/lib/notes";
 
 const { Button, Empty } = UI;
 
@@ -40,7 +40,11 @@ export default function Screen() {
         ) : (
           <ul className="divide-y divide-slate-200">
             {notes.map((note) => (
-              <li key={note.id} data-testid="note-item" className="py-3">
+              <li
+                key={note.id}
+                data-testid="note-item"
+                className="flex items-center justify-between gap-4 py-3"
+              >
                 <button
                   type="button"
                   className="w-full text-left font-medium"
@@ -53,6 +57,20 @@ export default function Screen() {
                 >
                   {titleOf(note.text)}
                 </button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  data-testid="delete-note-btn"
+                  onClick={() => {
+                    // AC-007/AC-008: deleting the note removes it from
+                    // storage, so it is gone from this list and stays gone
+                    // across an app reopen.
+                    deleteNote(note.id);
+                    setNotes(listNotes());
+                  }}
+                >
+                  Delete
+                </Button>
               </li>
             ))}
           </ul>

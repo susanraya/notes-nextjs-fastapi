@@ -6,7 +6,14 @@ import React from "react";
 
 import * as UI from "@/lib/ui";
 import { useNavigate } from "@/lib/navigate";
-import { clearSelectedNote, getSelectedNote, saveNote, updateNote, type Note } from "@/lib/notes";
+import {
+  clearSelectedNote,
+  deleteNote,
+  getSelectedNote,
+  saveNote,
+  updateNote,
+  type Note,
+} from "@/lib/notes";
 
 const { Button, Textarea, Label } = UI;
 
@@ -55,6 +62,16 @@ export default function Screen() {
     setIsEditing(false);
   };
 
+  // AC-007: deleting the note removes it from storage, so it is no longer
+  // shown in the list and is no longer retrievable within the app.
+  // AC-008: that removal is permanent, so the note does not reappear on
+  // reopen.
+  const remove = () => {
+    if (!selected) return;
+    deleteNote(selected.id);
+    navigate("notes");
+  };
+
   if (selected) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-8">
@@ -85,6 +102,15 @@ export default function Screen() {
             </p>
             <Button type="button" className="mt-4" data-testid="edit-note-btn" onClick={startEdit}>
               Edit
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              className="mt-4 ml-2"
+              data-testid="delete-note-btn"
+              onClick={remove}
+            >
+              Delete
             </Button>
           </>
         )}
