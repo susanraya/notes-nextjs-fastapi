@@ -16,8 +16,10 @@
     "gen:api": "cd ../backend && ${PYTHON:-.venv/bin/python} -m scripts.export_openapi ../frontend/src/api/openapi.json && cd ../frontend && openapi-typescript src/api/openapi.json --output src/api/schema.ts"
   },
   "dependencies": {
+    "@ducanh2912/next-pwa": "*",
     "@hookform/resolvers": "^3.10.0",
     "@tanstack/react-table": "^8.21.0",
+    "idb": "*",
     "next": "^15.0.0",
     "openapi-fetch": "^0.17.0",
     "react": "^19.0.0",
