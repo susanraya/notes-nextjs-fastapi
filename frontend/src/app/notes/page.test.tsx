@@ -72,6 +72,19 @@ describe("Notes", () => {
     expect(screen.queryByText(/enter.*pin|enter.*passcode|enter.*password/i)).toBeNull();
   });
 
+  it("[AC-009] shows the first line of text as the note's title in the list", () => {
+    saveNote("Buy milk\nand eggs");
+    render(<Page />);
+    expect(screen.getByText("Buy milk")).toBeInTheDocument();
+    expect(screen.queryByText("Buy milk\nand eggs")).toBeNull();
+  });
+
+  it("[AC-010] shows the Untitled placeholder for a note whose first line is blank", () => {
+    saveNote("   \nsecond line of text");
+    render(<Page />);
+    expect(screen.getByText("Untitled")).toBeInTheDocument();
+  });
+
   it("[AC-018] keeps the saved note only in this browser's storage, with no network request", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     saveNote("Buy milk");

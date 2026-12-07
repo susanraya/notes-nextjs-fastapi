@@ -14,6 +14,20 @@ export type Note = {
 const NOTES_KEY = "notes";
 const SELECTED_KEY = "selected-note-id";
 
+// AC-010: when a note's first line is empty or blank, this placeholder is
+// shown instead of an empty title.
+export const UNTITLED_TITLE = "Untitled";
+
+/**
+ * Derives a note's title from the first line of its text (AC-009), or the
+ * "Untitled" placeholder when that first line is empty or made of only
+ * whitespace (AC-010).
+ */
+export function titleOf(text: string): string {
+  const firstLine = text.split("\n")[0]?.trim() ?? "";
+  return firstLine || UNTITLED_TITLE;
+}
+
 function hasStorage(): boolean {
   return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
 }

@@ -12,10 +12,16 @@ import {
   loadSelectedNoteId,
   persistNotes,
   persistSelectedNoteId,
+  titleOf,
+  UNTITLED_TITLE,
   type Note,
 } from "./notes-storage";
 
 export type { Note };
+
+// AC-009/AC-010: re-exported so screens derive a note's title from its first
+// line of text (or the "Untitled" placeholder) without duplicating the rule.
+export { titleOf, UNTITLED_TITLE };
 
 function newId(): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {

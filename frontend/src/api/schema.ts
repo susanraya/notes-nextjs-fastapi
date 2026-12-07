@@ -38,6 +38,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/healthz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Healthz
+         * @description Liveness/health check for the static asset server. Returns a simple status payload.
+         */
+        get: operations["get_healthz_healthz_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -87,6 +107,28 @@ export interface components {
         LoginResponse: {
             /** Token */
             token: string;
+        };
+        /**
+         * StubResponse
+         * @description What a generated route returns until someone implements it.
+         *
+         *     A stub that returns a typed body rather than raising keeps the service
+         *     startable and its OpenAPI document complete, so the frontend can be built
+         *     against the agreed shape while the handlers are still being written.
+         */
+        StubResponse: {
+            /** Endpoint */
+            endpoint: string;
+            /**
+             * Status
+             * @default not_implemented
+             */
+            status: string;
+            /**
+             * Detail
+             * @default Scaffolded from the approved API spec; no behaviour yet.
+             */
+            detail: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -155,6 +197,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CurrentUser"];
+                };
+            };
+        };
+    };
+    get_healthz_healthz_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StubResponse"];
                 };
             };
         };

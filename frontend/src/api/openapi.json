@@ -73,6 +73,28 @@
         ]
       }
     },
+    "/healthz": {
+      "get": {
+        "tags": [
+          "API"
+        ],
+        "summary": "Get Healthz",
+        "description": "Liveness/health check for the static asset server. Returns a simple status payload.",
+        "operationId": "get_healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StubResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -165,6 +187,30 @@
           "token"
         ],
         "title": "LoginResponse"
+      },
+      "StubResponse": {
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "title": "Endpoint"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "not_implemented"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "default": "Scaffolded from the approved API spec; no behaviour yet."
+          }
+        },
+        "type": "object",
+        "required": [
+          "endpoint"
+        ],
+        "title": "StubResponse",
+        "description": "What a generated route returns until someone implements it.\n\nA stub that returns a typed body rather than raising keeps the service\nstartable and its OpenAPI document complete, so the frontend can be built\nagainst the agreed shape while the handlers are still being written."
       },
       "ValidationError": {
         "properties": {

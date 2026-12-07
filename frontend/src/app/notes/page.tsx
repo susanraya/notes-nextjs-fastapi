@@ -6,14 +6,10 @@ import React from "react";
 
 import * as UI from "@/lib/ui";
 import { useNavigate } from "@/lib/navigate";
-import { deleteNote, listNotes, selectNote } from "@/lib/notes";
+import { deleteNote, listNotes, selectNote, titleOf } from "@/lib/notes";
 import type { Note } from "@/lib/notes-storage";
 
 const { Button, Empty } = UI;
-
-function titleOf(text: string): string {
-  return text.split("\n")[0].trim() || "Untitled note";
-}
 
 export default function Screen() {
   const navigate = useNavigate();

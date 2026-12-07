@@ -6,7 +6,14 @@ import React from "react";
 
 import * as UI from "@/lib/ui";
 import { useNavigate } from "@/lib/navigate";
-import { clearSelectedNote, deleteNote, getSelectedNote, saveNote, updateNote } from "@/lib/notes";
+import {
+  clearSelectedNote,
+  deleteNote,
+  getSelectedNote,
+  saveNote,
+  titleOf,
+  updateNote,
+} from "@/lib/notes";
 import type { Note } from "@/lib/notes-storage";
 
 const { Button, Textarea, Label } = UI;
@@ -73,7 +80,12 @@ export default function Screen() {
           Back to notes
         </Button>
 
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight">Note</h1>
+        {/* AC-009/AC-010: the note's title is derived from its first line
+            of text, or the "Untitled" placeholder when that line is empty
+            or blank. */}
+        <h1 className="mt-4 text-2xl font-semibold tracking-tight" data-testid="note-title">
+          {titleOf(isEditing ? editText : selected.text)}
+        </h1>
 
         {isEditing ? (
           <div className="mt-4">

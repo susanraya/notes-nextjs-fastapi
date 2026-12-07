@@ -89,6 +89,24 @@ describe("Note", () => {
     expect(stored).toHaveLength(1);
   });
 
+  it("[AC-009] shows the note's first line of text as its title", () => {
+    const note = saveNote("Buy milk\nand eggs\nand bread");
+    selectNote(note!.id);
+
+    render(<Page />);
+
+    expect(screen.getByTestId("note-title")).toHaveTextContent("Buy milk");
+  });
+
+  it("[AC-010] shows the Untitled placeholder when the first line is blank", () => {
+    const note = saveNote("   \nsecond line of text");
+    selectNote(note!.id);
+
+    render(<Page />);
+
+    expect(screen.getByTestId("note-title")).toHaveTextContent("Untitled");
+  });
+
   it("[AC-005] shows the updated text after the edit is saved and viewed again", async () => {
     const user = userEvent.setup();
     const note = saveNote("Buy milk");
