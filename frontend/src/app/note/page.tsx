@@ -6,7 +6,7 @@ import React from "react";
 
 import * as UI from "@/lib/ui";
 import { useNavigate } from "@/lib/navigate";
-import { clearSelectedNote, getSelectedNote, saveNote, type Note } from "@/lib/notes";
+import { clearSelectedNote, getSelectedNote, saveNote, updateNote, type Note } from "@/lib/notes";
 
 const { Button, Textarea, Label } = UI;
 
@@ -14,6 +14,8 @@ export default function Screen() {
   const navigate = useNavigate();
   const [text, setText] = React.useState("");
   const [selected, setSelected] = React.useState<Note | null>(null);
+  const [isEditing, setIsEditing] = React.useState(false);
+  const [editText, setEditText] = React.useState("");
 
   // AC-004: a note selected from the list is remembered (see
   // frontend/src/lib/notes.ts) so this screen can show its full plain-text
@@ -34,6 +36,25 @@ export default function Screen() {
     navigate("notes");
   };
 
+  // AC-005: editing a note's text and saving the change persists it, so the
+  // note shows the updated text the next time it is viewed.
+  const startEdit = () => {
+    setEditText(selected?.text ?? "");
+    setIsEditing(true);
+  };
+
+  const saveEdit = () => {
+    if (!selected) return;
+    // AC-006: saving the edit bumps the note's recency (see
+    // frontend/src/lib/notes.ts updateNote), so it sorts as the most
+    // recently edited note on the notes list.
+    const updated = updateNote(selected.id, editText);
+    if (updated) {
+      setSelected(updated);
+    }
+    setIsEditing(false);
+  };
+
   if (selected) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-8">
@@ -43,9 +64,30 @@ export default function Screen() {
 
         <h1 className="mt-4 text-2xl font-semibold tracking-tight">Note</h1>
 
-        <p data-testid="note-content" className="mt-4 whitespace-pre-wrap">
-          {selected.text}
-        </p>
+        {isEditing ? (
+          <div className="mt-4">
+            <Label htmlFor="note-edit-text">Note text</Label>
+            <Textarea
+              id="note-edit-text"
+              data-testid="note-edit-text"
+              className="mt-2 min-h-[16rem]"
+              value={editText}
+              onChange={(e) => setEditText(e.target.value)}
+            />
+            <Button type="button" className="mt-4" data-testid="save-note-btn" onClick={saveEdit}>
+              Save
+            </Button>
+          </div>
+        ) : (
+          <>
+            <p data-testid="note-content" className="mt-4 whitespace-pre-wrap">
+              {selected.text}
+            </p>
+            <Button type="button" className="mt-4" data-testid="edit-note-btn" onClick={startEdit}>
+              Edit
+            </Button>
+          </>
+        )}
       </div>
     );
   }

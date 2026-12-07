@@ -69,6 +69,22 @@ export function getNote(id: string): Note | undefined {
   return readAll().find((note) => note.id === id);
 }
 
+/**
+ * Updates a saved note's text (AC-005) and bumps its `updatedAt` so it is
+ * treated as the most recently edited note for ordering purposes (AC-006,
+ * see `listNotes`, which sorts by `updatedAt` descending). Returns the
+ * updated note, or null when no note with that id is saved.
+ */
+export function updateNote(id: string, text: string): Note | null {
+  const notes = readAll();
+  const index = notes.findIndex((note) => note.id === id);
+  if (index === -1) return null;
+  const updated: Note = { ...notes[index], text, updatedAt: new Date().toISOString() };
+  notes[index] = updated;
+  writeAll(notes);
+  return updated;
+}
+
 const SELECTED_KEY = "selected-note-id";
 
 /**

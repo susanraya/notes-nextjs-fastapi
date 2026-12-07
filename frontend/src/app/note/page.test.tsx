@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { saveNote, selectNote } from "@/lib/notes";
+import { listNotes, saveNote, selectNote } from "@/lib/notes";
 
 import Page from "./page";
 
@@ -87,5 +87,44 @@ describe("Note", () => {
     expect(push).toHaveBeenCalledWith("/notes");
     const stored = JSON.parse(window.localStorage.getItem("notes") ?? "[]");
     expect(stored).toHaveLength(1);
+  });
+
+  it("[AC-005] shows the updated text after the edit is saved and viewed again", async () => {
+    const user = userEvent.setup();
+    const note = saveNote("Buy milk");
+    selectNote(note!.id);
+
+    render(<Page />);
+
+    await user.click(screen.getByTestId("edit-note-btn"));
+    await user.clear(screen.getByTestId("note-edit-text"));
+    await user.type(screen.getByTestId("note-edit-text"), "Buy oat milk");
+    await user.click(screen.getByTestId("save-note-btn"));
+
+    expect(screen.getByTestId("note-content")).toHaveTextContent("Buy oat milk");
+    expect(screen.queryByTestId("note-edit-text")).toBeNull();
+
+    const stored = JSON.parse(window.localStorage.getItem("notes") ?? "[]");
+    expect(stored).toHaveLength(1);
+    expect(stored[0].text).toBe("Buy oat milk");
+  });
+
+  it("[AC-006] treats an edited note as the most recently edited one for ordering", async () => {
+    const user = userEvent.setup();
+    const older = saveNote("Older note");
+    const newer = saveNote("Newer note");
+    selectNote(older!.id);
+
+    render(<Page />);
+
+    await user.click(screen.getByTestId("edit-note-btn"));
+    await user.clear(screen.getByTestId("note-edit-text"));
+    await user.type(screen.getByTestId("note-edit-text"), "Older note, edited");
+    await user.click(screen.getByTestId("save-note-btn"));
+
+    const ordered = listNotes();
+    expect(ordered[0].id).toBe(older!.id);
+    expect(ordered[0].text).toBe("Older note, edited");
+    expect(ordered[1].id).toBe(newer!.id);
   });
 });
