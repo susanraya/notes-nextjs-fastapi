@@ -2,6 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { saveNote, selectNote } from "@/lib/notes";
+
 import Page from "./page";
 
 const push = vi.fn();
@@ -59,5 +61,31 @@ describe("Note", () => {
 
     const stored = JSON.parse(window.localStorage.getItem("notes") ?? "[]");
     expect(stored).toHaveLength(0);
+  });
+
+  it("[AC-004] shows the full plain-text content of a selected note", () => {
+    const note = saveNote("Buy milk\nand eggs\nand bread");
+    selectNote(note!.id);
+
+    render(<Page />);
+
+    expect(screen.getByTestId("note-content")).toHaveTextContent("Buy milk");
+    expect(screen.getByTestId("note-content")).toHaveTextContent("and eggs");
+    expect(screen.getByTestId("note-content")).toHaveTextContent("and bread");
+    expect(screen.queryByTestId("note-text")).toBeNull();
+  });
+
+  it("[AC-004] returns to the notes list and clears the selection when leaving", async () => {
+    const user = userEvent.setup();
+    const note = saveNote("Buy milk");
+    selectNote(note!.id);
+
+    render(<Page />);
+    await user.click(screen.getByTestId("back-to-notes-btn"));
+
+    expect(window.localStorage.getItem("selected-note-id")).toBeNull();
+    expect(push).toHaveBeenCalledWith("/notes");
+    const stored = JSON.parse(window.localStorage.getItem("notes") ?? "[]");
+    expect(stored).toHaveLength(1);
   });
 });

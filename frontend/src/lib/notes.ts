@@ -61,3 +61,41 @@ export function saveNote(text: string): Note | null {
   writeAll(notes);
   return note;
 }
+
+/**
+ * Finds a saved note by id.
+ */
+export function getNote(id: string): Note | undefined {
+  return readAll().find((note) => note.id === id);
+}
+
+const SELECTED_KEY = "selected-note-id";
+
+/**
+ * Remembers which note was selected from the list (AC-004), so the Note
+ * screen knows to show that note's full text instead of the new-note form.
+ */
+export function selectNote(id: string): void {
+  if (!hasStorage()) return;
+  window.localStorage.setItem(SELECTED_KEY, id);
+}
+
+/**
+ * Reads back the note selected with `selectNote`, if any, and if it still
+ * exists.
+ */
+export function getSelectedNote(): Note | null {
+  if (!hasStorage()) return null;
+  const id = window.localStorage.getItem(SELECTED_KEY);
+  if (!id) return null;
+  return getNote(id) ?? null;
+}
+
+/**
+ * Clears the remembered selection, so the Note screen goes back to offering
+ * the new-note form.
+ */
+export function clearSelectedNote(): void {
+  if (!hasStorage()) return;
+  window.localStorage.removeItem(SELECTED_KEY);
+}

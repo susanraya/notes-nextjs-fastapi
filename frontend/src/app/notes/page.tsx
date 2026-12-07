@@ -6,7 +6,7 @@ import React from "react";
 
 import * as UI from "@/lib/ui";
 import { useNavigate } from "@/lib/navigate";
-import { listNotes, type Note } from "@/lib/notes";
+import { listNotes, selectNote, type Note } from "@/lib/notes";
 
 const { Button, Empty } = UI;
 
@@ -41,7 +41,18 @@ export default function Screen() {
           <ul className="divide-y divide-slate-200">
             {notes.map((note) => (
               <li key={note.id} data-testid="note-item" className="py-3">
-                <p className="font-medium">{titleOf(note.text)}</p>
+                <button
+                  type="button"
+                  className="w-full text-left font-medium"
+                  onClick={() => {
+                    // AC-004: selecting a note from the list shows its full
+                    // plain-text content on the Note screen.
+                    selectNote(note.id);
+                    navigate("note");
+                  }}
+                >
+                  {titleOf(note.text)}
+                </button>
               </li>
             ))}
           </ul>
