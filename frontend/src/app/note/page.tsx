@@ -6,14 +6,8 @@ import React from "react";
 
 import * as UI from "@/lib/ui";
 import { useNavigate } from "@/lib/navigate";
-import {
-  clearSelectedNote,
-  deleteNote,
-  getSelectedNote,
-  saveNote,
-  updateNote,
-  type Note,
-} from "@/lib/notes";
+import { clearSelectedNote, deleteNote, getSelectedNote, saveNote, updateNote } from "@/lib/notes";
+import type { Note } from "@/lib/notes-storage";
 
 const { Button, Textarea, Label } = UI;
 

@@ -2,37 +2,20 @@
 // endpoint for them (see the story's endpoints list). AC-001 requires the
 // saved note to contain exactly the text that was typed, so the text is kept
 // as-is -- never trimmed or rewritten -- and AC-003 requires that a note with
-// no typed text is never persisted.
+// no typed text is never persisted. The actual reading from and writing to
+// the browser's local storage lives in frontend/src/lib/notes-storage.ts
+// (AC-019: notes persist across closing and reopening the browser).
 
-export type Note = {
-  id: string;
-  text: string;
-  createdAt: string;
-  updatedAt: string;
-};
+import {
+  clearSelectedNoteId,
+  loadNotes,
+  loadSelectedNoteId,
+  persistNotes,
+  persistSelectedNoteId,
+  type Note,
+} from "./notes-storage";
 
-const STORAGE_KEY = "notes";
-
-function hasStorage(): boolean {
-  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
-}
-
-function readAll(): Note[] {
-  if (!hasStorage()) return [];
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as Note[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeAll(notes: Note[]): void {
-  if (!hasStorage()) return;
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
-}
+export type { Note };
 
 function newId(): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
@@ -45,7 +28,7 @@ function newId(): string {
  * Lists every saved note, most recently updated first.
  */
 export function listNotes(): Note[] {
-  return [...readAll()].sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
+  return [...loadNotes()].sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
 }
 
 /**
@@ -56,9 +39,9 @@ export function saveNote(text: string): Note | null {
   if (!text.trim()) return null;
   const now = new Date().toISOString();
   const note: Note = { id: newId(), text, createdAt: now, updatedAt: now };
-  const notes = readAll();
+  const notes = loadNotes();
   notes.push(note);
-  writeAll(notes);
+  persistNotes(notes);
   return note;
 }
 
@@ -66,7 +49,7 @@ export function saveNote(text: string): Note | null {
  * Finds a saved note by id.
  */
 export function getNote(id: string): Note | undefined {
-  return readAll().find((note) => note.id === id);
+  return loadNotes().find((note) => note.id === id);
 }
 
 /**
@@ -76,12 +59,12 @@ export function getNote(id: string): Note | undefined {
  * updated note, or null when no note with that id is saved.
  */
 export function updateNote(id: string, text: string): Note | null {
-  const notes = readAll();
+  const notes = loadNotes();
   const index = notes.findIndex((note) => note.id === id);
   if (index === -1) return null;
   const updated: Note = { ...notes[index], text, updatedAt: new Date().toISOString() };
   notes[index] = updated;
-  writeAll(notes);
+  persistNotes(notes);
   return updated;
 }
 
@@ -93,22 +76,19 @@ export function updateNote(id: string, text: string): Note | null {
  * Note screen does not try to show a note that no longer exists.
  */
 export function deleteNote(id: string): void {
-  const notes = readAll().filter((note) => note.id !== id);
-  writeAll(notes);
-  if (hasStorage() && window.localStorage.getItem(SELECTED_KEY) === id) {
-    window.localStorage.removeItem(SELECTED_KEY);
+  const notes = loadNotes().filter((note) => note.id !== id);
+  persistNotes(notes);
+  if (loadSelectedNoteId() === id) {
+    clearSelectedNoteId();
   }
 }
-
-const SELECTED_KEY = "selected-note-id";
 
 /**
  * Remembers which note was selected from the list (AC-004), so the Note
  * screen knows to show that note's full text instead of the new-note form.
  */
 export function selectNote(id: string): void {
-  if (!hasStorage()) return;
-  window.localStorage.setItem(SELECTED_KEY, id);
+  persistSelectedNoteId(id);
 }
 
 /**
@@ -116,8 +96,7 @@ export function selectNote(id: string): void {
  * exists.
  */
 export function getSelectedNote(): Note | null {
-  if (!hasStorage()) return null;
-  const id = window.localStorage.getItem(SELECTED_KEY);
+  const id = loadSelectedNoteId();
   if (!id) return null;
   return getNote(id) ?? null;
 }
@@ -127,6 +106,5 @@ export function getSelectedNote(): Note | null {
  * the new-note form.
  */
 export function clearSelectedNote(): void {
-  if (!hasStorage()) return;
-  window.localStorage.removeItem(SELECTED_KEY);
+  clearSelectedNoteId();
 }
