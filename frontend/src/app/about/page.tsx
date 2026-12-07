@@ -3,7 +3,7 @@
 // cannot do. Next.js renders on the server unless a module says otherwise.
 
 // @ts-nocheck -- generated from the approved design under its JS runtime contract; not hand-written TypeScript.
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import React from "react";
 
 import * as UI from "@/lib/ui";
@@ -11,14 +11,26 @@ import { Icons } from "@/lib/icons";
 import { brand } from "@/lib/brand";
 import { useNavigate } from "@/lib/navigate";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const { Button, Label, Checkbox, Badge, Table, THead, TBody, TR, TH, TD, Separator, Tabs, Stat } = UI;
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const { Button, Label, Checkbox, Badge, Table, THead, TBody, TR, TH, TD, Separator, Tabs, Stat } =
+  UI;
+
 const { ArrowLeft, AlertCircle, CheckCircle } = Icons;
 
 const READINGS = [
-  { notes: 34, size: "182 KB", saved: "09:41", savedHint: "Today, 7 Dec 2026", measured: "measured 4 minutes ago" },
-  { notes: 34, size: "183 KB", saved: "09:41", savedHint: "Today, 7 Dec 2026", measured: "measured just now" },
+  {
+    notes: 34,
+    size: "182 KB",
+    saved: "09:41",
+    savedHint: "Today, 7 Dec 2026",
+    measured: "measured 4 minutes ago",
+  },
+  {
+    notes: 34,
+    size: "183 KB",
+    saved: "09:41",
+    savedHint: "Today, 7 Dec 2026",
+    measured: "measured just now",
+  },
 ];
 
 const TABS = [
@@ -33,12 +45,45 @@ const FACTS = {
       "Everything you write lives in this browser's own database on this device. Nothing is copied anywhere else, which is also why nothing can be restored.",
     head: "Where the text sits",
     rows: [
-      { id: "s1", item: "Store", answer: "IndexedDB, database quorq-notes", detail: "Created the first time you opened the app on this browser." },
-      { id: "s2", item: "Backup or export", answer: "None", detail: "There is no copy to restore from and no download button, anywhere in the app.", flag: "No recovery" },
-      { id: "s3", item: "Clearing site data", answer: "Deletes all 34 notes for good", detail: "Browser settings, a cleaner tool or \"clear cookies and site data\" all remove them.", flag: "No recovery" },
-      { id: "s4", item: "Private window", answer: "Notes go when the window closes", detail: "The browser throws the database away at the end of a private session." },
-      { id: "s5", item: "Another browser on this device", answer: "Opens an empty list", detail: "Safari and Chrome each keep their own separate store." },
-      { id: "s6", item: "Offline use", answer: "Full read, write, search", detail: "The app keeps working with no connection because the notes are already here." },
+      {
+        id: "s1",
+        item: "Store",
+        answer: "IndexedDB, database quorq-notes",
+        detail: "Created the first time you opened the app on this browser.",
+      },
+      {
+        id: "s2",
+        item: "Backup or export",
+        answer: "None",
+        detail: "There is no copy to restore from and no download button, anywhere in the app.",
+        flag: "No recovery",
+      },
+      {
+        id: "s3",
+        item: "Clearing site data",
+        answer: "Deletes all 34 notes for good",
+        detail:
+          'Browser settings, a cleaner tool or "clear cookies and site data" all remove them.',
+        flag: "No recovery",
+      },
+      {
+        id: "s4",
+        item: "Private window",
+        answer: "Notes go when the window closes",
+        detail: "The browser throws the database away at the end of a private session.",
+      },
+      {
+        id: "s5",
+        item: "Another browser on this device",
+        answer: "Opens an empty list",
+        detail: "Safari and Chrome each keep their own separate store.",
+      },
+      {
+        id: "s6",
+        item: "Offline use",
+        answer: "Full read, write, search",
+        detail: "The app keeps working with no connection because the notes are already here.",
+      },
     ],
   },
   privacy: {
@@ -46,22 +91,70 @@ const FACTS = {
       "There is no account and no lock screen. Your notes are private because they never leave this device, not because something is guarding them.",
     head: "How it is handled",
     rows: [
-      { id: "p1", item: "Sign-in or account", answer: "None", detail: "The app opens straight to your notes list." },
-      { id: "p2", item: "PIN or passcode lock", answer: "Not offered", detail: "Anyone who can unlock this device can read these notes. Use the device lock for that.", flag: "Worth knowing" },
-      { id: "p3", item: "Note text sent to a server", answer: "Never", detail: "Saving writes to this browser only. No request carries your text." },
-      { id: "p4", item: "Sync to other devices", answer: "Never", detail: "Your phone and your laptop keep separate, unconnected lists." },
-      { id: "p5", item: "Analytics on note content", answer: "None collected", detail: "No keywords, titles or counts are measured." },
-      { id: "p6", item: "Shared or sold data", answer: "Nothing to share", detail: "There is no server holding anything of yours." },
+      {
+        id: "p1",
+        item: "Sign-in or account",
+        answer: "None",
+        detail: "The app opens straight to your notes list.",
+      },
+      {
+        id: "p2",
+        item: "PIN or passcode lock",
+        answer: "Not offered",
+        detail:
+          "Anyone who can unlock this device can read these notes. Use the device lock for that.",
+        flag: "Worth knowing",
+      },
+      {
+        id: "p3",
+        item: "Note text sent to a server",
+        answer: "Never",
+        detail: "Saving writes to this browser only. No request carries your text.",
+      },
+      {
+        id: "p4",
+        item: "Sync to other devices",
+        answer: "Never",
+        detail: "Your phone and your laptop keep separate, unconnected lists.",
+      },
+      {
+        id: "p5",
+        item: "Analytics on note content",
+        answer: "None collected",
+        detail: "No keywords, titles or counts are measured.",
+      },
+      {
+        id: "p6",
+        item: "Shared or sold data",
+        answer: "Nothing to share",
+        detail: "There is no server holding anything of yours.",
+      },
     ],
   },
   cost: {
-    intro: "The app is free to use. There is no plan to pick, nothing to upgrade and no card to enter.",
+    intro:
+      "The app is free to use. There is no plan to pick, nothing to upgrade and no card to enter.",
     head: "What it costs",
     rows: [
       { id: "c1", item: "Price", answer: "Free" },
-      { id: "c2", item: "Subscription", answer: "None", detail: "No renewal, no trial, no expiry date on anything you write." },
-      { id: "c3", item: "Payment details", answer: "Never requested", detail: "No checkout screen exists in the app." },
-      { id: "c4", item: "Paywalled features", answer: "None", detail: "Create, read, edit, delete and search are all included." },
+      {
+        id: "c2",
+        item: "Subscription",
+        answer: "None",
+        detail: "No renewal, no trial, no expiry date on anything you write.",
+      },
+      {
+        id: "c3",
+        item: "Payment details",
+        answer: "Never requested",
+        detail: "No checkout screen exists in the app.",
+      },
+      {
+        id: "c4",
+        item: "Paywalled features",
+        answer: "None",
+        detail: "Create, read, edit, delete and search are all included.",
+      },
       { id: "c5", item: "Adverts", answer: "None", detail: "Nothing is shown next to your notes." },
     ],
   },
@@ -113,7 +206,10 @@ export default function Screen() {
   ];
 
   return (
-    <div className="min-h-full" style={{ backgroundColor: brand.backgroundColor, color: ink, fontFamily: brand.fontBody }}>
+    <div
+      className="min-h-full"
+      style={{ backgroundColor: brand.backgroundColor, color: ink, fontFamily: brand.fontBody }}
+    >
       <style>{`
         @keyframes qnRise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
         @keyframes qnFade { from { opacity: 0.35; } to { opacity: 1; } }
@@ -124,19 +220,26 @@ export default function Screen() {
 
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
         <header>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ fontFamily: brand.fontHeading }}>
+          <h1
+            className="text-3xl font-bold tracking-tight sm:text-4xl"
+            style={{ fontFamily: brand.fontHeading }}
+          >
             About &amp; storage
           </h1>
           <p className="mt-3 max-w-[66ch] text-[15px] leading-relaxed" style={{ color: quiet }}>
-            Quorq Notes keeps your writing in this browser and nowhere else. No account, no passcode, no charge. Here is
-            exactly what that means for the 34 notes you have here.
+            Quorq Notes keeps your writing in this browser and nowhere else. No account, no
+            passcode, no charge. Here is exactly what that means for the 34 notes you have here.
           </p>
         </header>
 
         {/* Storage figures */}
         <section className="mt-8" aria-labelledby="figures-h">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="figures-h" className="text-lg font-semibold tracking-tight" style={{ fontFamily: brand.fontHeading }}>
+            <h2
+              id="figures-h"
+              className="text-lg font-semibold tracking-tight"
+              style={{ fontFamily: brand.fontHeading }}
+            >
               This device
             </h2>
             <div className="flex items-center gap-3">
@@ -149,7 +252,12 @@ export default function Screen() {
                 onClick={() => setMeasuring(true)}
                 disabled={measuring}
                 className={`min-h-[36px] rounded-none border-2 px-3 text-[13px] font-semibold ${focus}`}
-                style={{ borderColor: ink, backgroundColor: "transparent", color: measuring ? quiet : ink, outlineColor: accent }}
+                style={{
+                  borderColor: ink,
+                  backgroundColor: "transparent",
+                  color: measuring ? quiet : ink,
+                  outlineColor: accent,
+                }}
               >
                 {measuring ? "Measuring" : "Measure again"}
               </Button>
@@ -171,14 +279,28 @@ export default function Screen() {
               >
                 {measuring ? (
                   <div>
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: quiet }}>
+                    <div
+                      className="text-[11px] font-semibold uppercase tracking-[0.16em]"
+                      style={{ color: quiet }}
+                    >
                       {s.label}
                     </div>
-                    <div className="qn-skel mt-2 h-6 w-20" style={{ backgroundColor: "rgba(17,17,17,0.12)" }} />
-                    <div className="qn-skel mt-2 h-3 w-28" style={{ backgroundColor: "rgba(17,17,17,0.08)" }} />
+                    <div
+                      className="qn-skel mt-2 h-6 w-20"
+                      style={{ backgroundColor: "rgba(17,17,17,0.12)" }}
+                    />
+                    <div
+                      className="qn-skel mt-2 h-3 w-28"
+                      style={{ backgroundColor: "rgba(17,17,17,0.08)" }}
+                    />
                   </div>
                 ) : (
-                  <Stat label={s.label} value={s.value} hint={s.hint} className="[font-variant-numeric:tabular-nums]" />
+                  <Stat
+                    label={s.label}
+                    value={s.value}
+                    hint={s.hint}
+                    className="[font-variant-numeric:tabular-nums]"
+                  />
                 )}
               </div>
             ))}
@@ -186,10 +308,17 @@ export default function Screen() {
         </section>
 
         {/* Focal point: the trade-off */}
-        <section className="mt-10 flex border-2" style={{ borderColor: ink }} aria-labelledby="risk-h">
+        <section
+          className="mt-10 flex border-2"
+          style={{ borderColor: ink }}
+          aria-labelledby="risk-h"
+        >
           <div aria-hidden="true" className="w-1.5 shrink-0" style={{ backgroundColor: accent }} />
           <div className="p-5 sm:p-7">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color: accent }}>
+            <p
+              className="text-[11px] font-semibold uppercase tracking-[0.18em]"
+              style={{ color: accent }}
+            >
               Accepted trade-off
             </p>
             <h2
@@ -200,8 +329,8 @@ export default function Screen() {
               Clear this browser&apos;s data and every note goes with it.
             </h2>
             <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed" style={{ color: quiet }}>
-              There is no backup, no export file and no copy on a server, so there is nothing to recover from. If a note
-              matters beyond this browser, paste it somewhere else as well.
+              There is no backup, no export file and no copy on a server, so there is nothing to
+              recover from. If a note matters beyond this browser, paste it somewhere else as well.
             </p>
 
             {acknowledged ? (
@@ -209,9 +338,12 @@ export default function Screen() {
                 <div className="flex items-start gap-3">
                   <CheckCircle size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-[15px] font-semibold">Understood, noted on 7 December 2026</p>
+                    <p className="text-[15px] font-semibold">
+                      Understood, noted on 7 December 2026
+                    </p>
                     <p className="mt-1 text-[14px] leading-relaxed" style={{ color: quiet }}>
-                      Saved on this device only, like your notes. You can read this page again any time.
+                      Saved on this device only, like your notes. You can read this page again any
+                      time.
                     </p>
                   </div>
                 </div>
@@ -249,7 +381,8 @@ export default function Screen() {
                     style={{ accentColor: ink, outlineColor: accent }}
                   />
                   <Label htmlFor="ack-risk" className="max-w-[58ch] text-[15px] leading-relaxed">
-                    I understand my notes are kept only in this browser and cannot be recovered once its data is cleared.
+                    I understand my notes are kept only in this browser and cannot be recovered once
+                    its data is cleared.
                   </Label>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -264,7 +397,8 @@ export default function Screen() {
                       border: `2px solid ${agreed ? ink : hair}`,
                       cursor: agreed ? "pointer" : "not-allowed",
                       outlineColor: accent,
-                      transition: "background-color 140ms ease, color 140ms ease, border-color 140ms ease",
+                      transition:
+                        "background-color 140ms ease, color 140ms ease, border-color 140ms ease",
                     }}
                   >
                     Confirm I understand
@@ -282,7 +416,11 @@ export default function Screen() {
 
         {/* Facts */}
         <section className="mt-10" aria-labelledby="facts-h">
-          <h2 id="facts-h" className="text-lg font-semibold tracking-tight" style={{ fontFamily: brand.fontHeading }}>
+          <h2
+            id="facts-h"
+            className="text-lg font-semibold tracking-tight"
+            style={{ fontFamily: brand.fontHeading }}
+          >
             The details
           </h2>
           <div className="mt-3">
@@ -305,7 +443,10 @@ export default function Screen() {
                     >
                       Item
                     </TH>
-                    <TH scope="col" className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em]">
+                    <TH
+                      scope="col"
+                      className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em]"
+                    >
                       {facts.head}
                     </TH>
                   </TR>
@@ -333,7 +474,10 @@ export default function Screen() {
                           ) : null}
                         </div>
                         {r.detail ? (
-                          <p className="mt-1 max-w-[56ch] text-[13px] leading-relaxed" style={{ color: quiet }}>
+                          <p
+                            className="mt-1 max-w-[56ch] text-[13px] leading-relaxed"
+                            style={{ color: quiet }}
+                          >
                             {r.detail}
                           </p>
                         ) : null}
@@ -347,13 +491,22 @@ export default function Screen() {
         </section>
 
         {/* The one network call */}
-        <section className="mt-10 border-2 p-5" style={{ borderColor: ink }} aria-labelledby="check-h">
-          <h2 id="check-h" className="text-lg font-semibold tracking-tight" style={{ fontFamily: brand.fontHeading }}>
+        <section
+          className="mt-10 border-2 p-5"
+          style={{ borderColor: ink }}
+          aria-labelledby="check-h"
+        >
+          <h2
+            id="check-h"
+            className="text-lg font-semibold tracking-tight"
+            style={{ fontFamily: brand.fontHeading }}
+          >
             The only request this app makes
           </h2>
           <p className="mt-2 max-w-[66ch] text-[14px] leading-relaxed" style={{ color: quiet }}>
-            A health check asks whether the app files are reachable so the offline copy can refresh itself. It carries no
-            note text, no title and no count. Run it yourself if you want to see it.
+            A health check asks whether the app files are reachable so the offline copy can refresh
+            itself. It carries no note text, no title and no count. Run it yourself if you want to
+            see it.
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -370,7 +523,11 @@ export default function Screen() {
                 outlineColor: accent,
               }}
             >
-              {checkState === "checking" ? "Checking" : checkState === "idle" ? "Run the check" : "Run it again"}
+              {checkState === "checking"
+                ? "Checking"
+                : checkState === "idle"
+                  ? "Run the check"
+                  : "Run it again"}
             </Button>
 
             <div
@@ -382,7 +539,10 @@ export default function Screen() {
               {checkState === "idle" ? (
                 <span style={{ color: quiet }}>Not run in this session.</span>
               ) : checkState === "checking" ? (
-                <span className="qn-skel inline-block h-3 w-44" style={{ backgroundColor: "rgba(17,17,17,0.12)" }} />
+                <span
+                  className="qn-skel inline-block h-3 w-44"
+                  style={{ backgroundColor: "rgba(17,17,17,0.12)" }}
+                />
               ) : checkState === "online" ? (
                 <span className="qn-rise inline-flex items-center gap-2">
                   <CheckCircle size={16} aria-hidden="true" />
@@ -392,7 +552,8 @@ export default function Screen() {
                 <span className="qn-rise inline-flex items-start gap-2" style={{ color: accent }}>
                   <AlertCircle size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
                   <span>
-                    No connection, so the check could not finish. Your notes are untouched and still open for editing.
+                    No connection, so the check could not finish. Your notes are untouched and still
+                    open for editing.
                   </span>
                 </span>
               )}
