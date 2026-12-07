@@ -102,4 +102,48 @@ describe("About & storage", () => {
     await user.click(confirmButton);
     expect(screen.getByText("Understood, noted on 7 December 2026")).toBeInTheDocument();
   });
+
+  it("[AC-023] shows the Cost details confirming the app is free with no subscription, payment or paywall", async () => {
+    const user = userEvent.setup();
+    render(<Page />);
+
+    await user.click(screen.getByRole("button", { name: "Cost" }));
+
+    expect(
+      screen.getByText(
+        "The app is free to use. There is no plan to pick, nothing to upgrade and no card to enter.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Price")).toBeInTheDocument();
+    expect(screen.getByText("Free")).toBeInTheDocument();
+    expect(screen.getByText("Subscription")).toBeInTheDocument();
+    expect(screen.getByText("Payment details")).toBeInTheDocument();
+    expect(screen.getByText("Never requested")).toBeInTheDocument();
+    expect(screen.getByText("Paywalled features")).toBeInTheDocument();
+  });
+
+  it("[AC-023] presents no clickable payment, billing, subscription or paywall action anywhere on the page", () => {
+    render(<Page />);
+
+    const forbidden = /pay|bill|subscribe|upgrade|checkout|paywall|credit card|card number/i;
+    const buttons = screen.getAllByRole("button").map((b) => b.textContent ?? "");
+    const links = screen.queryAllByRole("link").map((l) => l.textContent ?? "");
+
+    for (const text of [...buttons, ...links]) {
+      expect(text).not.toMatch(forbidden);
+    }
+    expect(document.querySelector('input[type="number"][name*="card" i]')).toBeNull();
+    expect(screen.queryByLabelText(/card number|cvv|expiry/i)).toBeNull();
+  });
+
+  it("[AC-023] never shows a payment, billing or subscription screen when switching between all three tabs", async () => {
+    const user = userEvent.setup();
+    render(<Page />);
+
+    for (const name of ["Storage", "Privacy", "Cost"]) {
+      await user.click(screen.getByRole("button", { name }));
+      expect(screen.queryByText(/\$\d/)).toBeNull();
+      expect(screen.queryByText(/subscribe now|upgrade plan|enter payment/i)).toBeNull();
+    }
+  });
 });
