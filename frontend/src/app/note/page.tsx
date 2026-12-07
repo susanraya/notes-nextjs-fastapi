@@ -73,9 +73,13 @@ export default function Screen() {
     navigate("notes");
   };
 
+  // AC-021/NFR-005: the column is capped on a wide (desktop) screen and
+  // fills the viewport with narrower side padding on a small (mobile) one,
+  // so the note stays readable and its controls stay reachable at either
+  // width.
   if (selected) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-8">
+      <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
         <Button type="button" variant="ghost" data-testid="back-to-notes-btn" onClick={leave}>
           Back to notes
         </Button>
@@ -83,7 +87,10 @@ export default function Screen() {
         {/* AC-009/AC-010: the note's title is derived from its first line
             of text, or the "Untitled" placeholder when that line is empty
             or blank. */}
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight" data-testid="note-title">
+        <h1
+          className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl"
+          data-testid="note-title"
+        >
           {titleOf(isEditing ? editText : selected.text)}
         </h1>
 
@@ -106,18 +113,14 @@ export default function Screen() {
             <p data-testid="note-content" className="mt-4 whitespace-pre-wrap">
               {selected.text}
             </p>
-            <Button type="button" className="mt-4" data-testid="edit-note-btn" onClick={startEdit}>
-              Edit
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              className="mt-4 ml-2"
-              data-testid="delete-note-btn"
-              onClick={remove}
-            >
-              Delete
-            </Button>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button type="button" data-testid="edit-note-btn" onClick={startEdit}>
+                Edit
+              </Button>
+              <Button type="button" variant="ghost" data-testid="delete-note-btn" onClick={remove}>
+                Delete
+              </Button>
+            </div>
           </>
         )}
       </div>
@@ -125,12 +128,12 @@ export default function Screen() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8">
+    <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
       <Button type="button" variant="ghost" data-testid="back-to-notes-btn" onClick={leave}>
         Back to notes
       </Button>
 
-      <h1 className="mt-4 text-2xl font-semibold tracking-tight">New note</h1>
+      <h1 className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">New note</h1>
 
       <div className="mt-4">
         <Label htmlFor="note-text">Note text</Label>

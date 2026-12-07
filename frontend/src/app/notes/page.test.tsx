@@ -180,6 +180,17 @@ describe("Notes", () => {
     expect(screen.getByText("No matching notes")).toBeInTheDocument();
   });
 
+  it("[AC-021] stacks the title and the new-note button and widens the button on a narrow screen, and sits them side by side on a wide one", () => {
+    saveNote("Buy milk");
+    render(<Page />);
+
+    const header = screen.getByText("Notes").parentElement;
+    expect(header?.className).toContain("flex-col");
+    expect(header?.className).toContain("sm:flex-row");
+    expect(screen.getByTestId("new-note-btn").className).toContain("w-full");
+    expect(screen.getByTestId("new-note-btn").className).toContain("sm:w-auto");
+  });
+
   it("[AC-018] keeps the saved note only in this browser's storage, with no network request", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     saveNote("Buy milk");

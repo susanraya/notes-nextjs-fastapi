@@ -186,6 +186,19 @@ describe("Note", () => {
     expect(screen.queryByText(/enter.*pin|enter.*passcode|enter.*password/i)).toBeNull();
   });
 
+  it("[AC-021] lays out the edit and delete actions so they wrap instead of overflowing a narrow screen", () => {
+    const note = saveNote("Buy milk");
+    selectNote(note!.id);
+    render(<Page />);
+
+    const editButton = screen.getByTestId("edit-note-btn");
+    const deleteButton = screen.getByTestId("delete-note-btn");
+    const actions = editButton.parentElement;
+
+    expect(actions).toBe(deleteButton.parentElement);
+    expect(actions?.className).toContain("flex-wrap");
+  });
+
   it("[AC-018] saves and reads the note only through this browser's storage, with no network request", async () => {
     const user = userEvent.setup();
     const fetchSpy = vi.spyOn(globalThis, "fetch");

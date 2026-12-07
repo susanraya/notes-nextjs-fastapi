@@ -28,10 +28,18 @@ export default function Screen() {
   const shown = filterNotes(notes, search);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8">
-      <div className="flex items-center justify-between">
+    // AC-021/NFR-005: the column is capped on a wide (desktop) screen and
+    // fills the viewport with narrower side padding on a small (mobile) one,
+    // so the list stays readable and usable at either width.
+    <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-2xl font-semibold tracking-tight">Notes</h1>
-        <Button type="button" data-testid="new-note-btn" onClick={() => navigate("note")}>
+        <Button
+          type="button"
+          className="w-full sm:w-auto"
+          data-testid="new-note-btn"
+          onClick={() => navigate("note")}
+        >
           New note
         </Button>
       </div>
@@ -60,7 +68,7 @@ export default function Screen() {
               <li
                 key={note.id}
                 data-testid="note-item"
-                className="flex items-center justify-between gap-4 py-3"
+                className="flex items-center justify-between gap-2 py-3 sm:gap-4"
               >
                 <button
                   type="button"

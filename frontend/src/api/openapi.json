@@ -87,7 +87,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StubResponse"
+                  "$ref": "#/components/schemas/HealthzResponse"
                 }
               }
             }
@@ -157,6 +157,18 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "HealthzResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "ok"
+          }
+        },
+        "type": "object",
+        "title": "HealthzResponse",
+        "description": "What GET /healthz returns: a simple status payload for the static asset server."
+      },
       "LoginRequest": {
         "properties": {
           "email": {
@@ -187,30 +199,6 @@
           "token"
         ],
         "title": "LoginResponse"
-      },
-      "StubResponse": {
-        "properties": {
-          "endpoint": {
-            "type": "string",
-            "title": "Endpoint"
-          },
-          "status": {
-            "type": "string",
-            "title": "Status",
-            "default": "not_implemented"
-          },
-          "detail": {
-            "type": "string",
-            "title": "Detail",
-            "default": "Scaffolded from the approved API spec; no behaviour yet."
-          }
-        },
-        "type": "object",
-        "required": [
-          "endpoint"
-        ],
-        "title": "StubResponse",
-        "description": "What a generated route returns until someone implements it.\n\nA stub that returns a typed body rather than raising keeps the service\nstartable and its OpenAPI document complete, so the frontend can be built\nagainst the agreed shape while the handlers are still being written."
       },
       "ValidationError": {
         "properties": {

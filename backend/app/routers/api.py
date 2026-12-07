@@ -8,16 +8,12 @@ the approved API spec; the behaviour does not exist yet.
 
 from fastapi import APIRouter
 
-from app.schemas import StubResponse
+from app.schemas import HealthzResponse
 
 router = APIRouter(tags=["API"])
 
 
 @router.get("/healthz")
-async def get_healthz() -> StubResponse:
+async def get_healthz() -> HealthzResponse:
     """Liveness/health check for the static asset server. Returns a simple status payload."""
-    return StubResponse(
-        endpoint="GET /healthz",
-        status="ok",
-        detail="Service is healthy.",
-    )
+    return HealthzResponse(status="ok")

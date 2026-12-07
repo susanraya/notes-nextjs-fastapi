@@ -96,6 +96,17 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /**
+         * HealthzResponse
+         * @description What GET /healthz returns: a simple status payload for the static asset server.
+         */
+        HealthzResponse: {
+            /**
+             * Status
+             * @default ok
+             */
+            status: string;
+        };
         /** LoginRequest */
         LoginRequest: {
             /** Email */
@@ -107,28 +118,6 @@ export interface components {
         LoginResponse: {
             /** Token */
             token: string;
-        };
-        /**
-         * StubResponse
-         * @description What a generated route returns until someone implements it.
-         *
-         *     A stub that returns a typed body rather than raising keeps the service
-         *     startable and its OpenAPI document complete, so the frontend can be built
-         *     against the agreed shape while the handlers are still being written.
-         */
-        StubResponse: {
-            /** Endpoint */
-            endpoint: string;
-            /**
-             * Status
-             * @default not_implemented
-             */
-            status: string;
-            /**
-             * Detail
-             * @default Scaffolded from the approved API spec; no behaviour yet.
-             */
-            detail: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -216,7 +205,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["StubResponse"];
+                    "application/json": components["schemas"]["HealthzResponse"];
                 };
             };
         };
