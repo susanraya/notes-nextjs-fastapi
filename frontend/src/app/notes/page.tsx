@@ -6,14 +6,15 @@ import React from "react";
 
 import * as UI from "@/lib/ui";
 import { useNavigate } from "@/lib/navigate";
-import { deleteNote, listNotes, selectNote, titleOf } from "@/lib/notes";
+import { deleteNote, filterNotes, listNotes, selectNote, titleOf } from "@/lib/notes";
 import type { Note } from "@/lib/notes-storage";
 
-const { Button, Empty } = UI;
+const { Button, Empty, Input } = UI;
 
 export default function Screen() {
   const navigate = useNavigate();
   const [notes, setNotes] = React.useState<Note[]>([]);
+  const [search, setSearch] = React.useState("");
 
   // Notes are stored in this browser only (see frontend/src/lib/notes.ts);
   // read them fresh whenever this screen mounts so a note saved on the Note
@@ -21,6 +22,10 @@ export default function Screen() {
   React.useEffect(() => {
     setNotes(listNotes());
   }, []);
+
+  // AC-013/AC-014/NFR-006: the list narrows in real time as the keyword
+  // changes, and clearing the field shows the full flat list again.
+  const shown = filterNotes(notes, search);
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
@@ -31,12 +36,27 @@ export default function Screen() {
         </Button>
       </div>
 
+      <div className="mt-4">
+        <Input
+          type="search"
+          aria-label="Search notes"
+          placeholder="Search notes"
+          data-testid="search-input"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
+
       <div className="mt-6" data-testid="notes-list">
         {notes.length === 0 ? (
           <Empty title="No notes yet" description="Create your first note to see it here." />
+        ) : shown.length === 0 ? (
+          <div data-testid="no-results">
+            <Empty title="No matching notes" description="Try a different keyword." />
+          </div>
         ) : (
           <ul className="divide-y divide-slate-200">
-            {notes.map((note) => (
+            {shown.map((note) => (
               <li
                 key={note.id}
                 data-testid="note-item"

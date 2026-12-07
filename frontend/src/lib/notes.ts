@@ -38,6 +38,17 @@ export function listNotes(): Note[] {
 }
 
 /**
+ * Narrows `notes` to those whose text contains `keyword` (AC-013), matching
+ * case-insensitively. An empty or whitespace-only `keyword` returns the full
+ * list unchanged (AC-014).
+ */
+export function filterNotes(notes: Note[], keyword: string): Note[] {
+  const needle = keyword.trim().toLowerCase();
+  if (!needle) return notes;
+  return notes.filter((note) => note.text.toLowerCase().includes(needle));
+}
+
+/**
  * Saves a new note containing exactly `text`, unless `text` has no typed
  * content (AC-003), in which case nothing is persisted and null is returned.
  */

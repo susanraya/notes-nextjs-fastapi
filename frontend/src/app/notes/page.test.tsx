@@ -137,6 +137,49 @@ describe("Notes", () => {
     expect(items[1]).toHaveTextContent("Already recent");
   });
 
+  it("[AC-013] narrows the list in real time to notes whose text contains the typed keyword", async () => {
+    const user = userEvent.setup();
+    saveNote("Buy milk");
+    saveNote("Walk the dog");
+    render(<Page />);
+
+    expect(screen.getAllByTestId("note-item")).toHaveLength(2);
+
+    await user.type(screen.getByTestId("search-input"), "milk");
+
+    expect(screen.getAllByTestId("note-item")).toHaveLength(1);
+    expect(screen.getByText("Buy milk")).toBeInTheDocument();
+    expect(screen.queryByText("Walk the dog")).toBeNull();
+  });
+
+  it("[AC-014] shows the full flat list again once the search field is cleared", async () => {
+    const user = userEvent.setup();
+    saveNote("Buy milk");
+    saveNote("Walk the dog");
+    render(<Page />);
+
+    const input = screen.getByTestId("search-input");
+    await user.type(input, "milk");
+    expect(screen.getAllByTestId("note-item")).toHaveLength(1);
+
+    await user.clear(input);
+
+    expect(screen.getAllByTestId("note-item")).toHaveLength(2);
+    expect(screen.queryByTestId("no-results")).toBeNull();
+  });
+
+  it("[AC-015] shows an empty result state when the keyword matches no notes", async () => {
+    const user = userEvent.setup();
+    saveNote("Buy milk");
+    render(<Page />);
+
+    await user.type(screen.getByTestId("search-input"), "xyz-no-match");
+
+    expect(screen.queryAllByTestId("note-item")).toHaveLength(0);
+    expect(screen.getByTestId("no-results")).toBeInTheDocument();
+    expect(screen.getByText("No matching notes")).toBeInTheDocument();
+  });
+
   it("[AC-018] keeps the saved note only in this browser's storage, with no network request", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     saveNote("Buy milk");
